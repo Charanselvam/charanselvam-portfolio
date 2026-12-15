@@ -35,3 +35,9 @@
 - How was "30% to near zero" measured (files, period)? A line on that would strengthen the page.
 - Validation step and merged-cell prompt handling come from site copy, not the public README. In the production service?
 - Name the original provider? The site already does.
+
+## Case study: pdf-rag-chatbot (draft)
+- Card says "live in production" and chat context lists it under "AI Work Shipped to Production", but the README describes a local personal tool. The page calls it a small personal project. Change the card status and chat wording to match?
+- Chat context says "2024-2025" and "runs on an RTX 4060 GPU". The repo was created November 2025 and the README says nothing about a GPU. Both left out of the page. Which are right?
+- Repo description mentions a Streamlit app (app.py); the README documents only the terminal script. Is the web UI part of the story?
+- Any evidence of answer quality (test set, example questions and results)? None claimed.

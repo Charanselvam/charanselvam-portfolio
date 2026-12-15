@@ -1,7 +1,7 @@
 import type { CaseStudy } from './types';
 
 export const aiDocumentExtractor: CaseStudy = {
-  state: 'draft',
+  state: 'approved',
   problem:
     'Customers send spreadsheets in different layouts. A parser keyed to fixed row and column positions breaks the moment a layout changes, and a previous AI-based implementation was failing on about 30% of files. The goal was a service that accepts any Excel layout and returns consistent structured data a downstream system can rely on, without per-customer configuration and without touching the core system it feeds.',
   constraints: [
