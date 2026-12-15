@@ -1,7 +1,7 @@
 import type { CaseStudy } from './types';
 
 export const thirdpartyIntegrationMarketplace: CaseStudy = {
-  state: 'draft',
+  state: 'approved',
   problem:
     'An insurance platform already had a config-driven framework for connecting third-party APIs: a new integration is rows of configuration, not new code. The harder problem came after it existed. How do you keep adding integrations quickly, ship each release without breaking the ones already live, scale the count without scaling the team, and adopt AI in a way that speeds the work up without letting unreviewed output reach production? The answer was to treat the framework as a fixed base and build a layer of tooling, AI assistance and release discipline on top of it, never around it.',
   constraints: [

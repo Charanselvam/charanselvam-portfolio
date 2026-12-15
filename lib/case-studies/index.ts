@@ -1,7 +1,9 @@
 import type { CaseStudy } from './types';
+import { carrierOnboardingWorkbench } from './carrier-onboarding-workbench';
 import { thirdpartyIntegrationMarketplace } from './thirdparty-integration-marketplace';
 
 /** Case studies keyed by project slug. Attached to projects in lib/content.ts. */
 export const CASE_STUDIES: Record<string, CaseStudy> = {
   'thirdparty-integration-marketplace': thirdpartyIntegrationMarketplace,
+  'carrier-onboarding-workbench': carrierOnboardingWorkbench,
 };
