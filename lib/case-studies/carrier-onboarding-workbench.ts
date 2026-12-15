@@ -1,7 +1,7 @@
 import type { CaseStudy } from './types';
 
 export const carrierOnboardingWorkbench: CaseStudy = {
-  state: 'draft',
+  state: 'approved',
   problem:
     'The integration framework made a new integration a matter of configuration, but doing that configuration still needed someone fluent in the config tables, JSONata and release SQL. Analysts waited on developers, hand-written expressions were an easy place for mistakes, and nobody could easily see what an already-deployed expression actually mapped. The goal: let an analyst take an API from its own collection to release-ready configuration without writing an expression or a line of SQL, using the framework exactly as it is.',
   constraints: [

@@ -21,3 +21,10 @@
 - Validator and matrices are committed locally only (not pushed). Plan a generic public version? Until then the page cannot link code.
 - OK to mention checking against real request samples? No customer data is named or shown.
 - Want a count of integrations or expressions covered? None is claimed.
+
+## Case study: agentic-carrier-integration-builder (draft)
+- Built from the August design spec. My inference: per-integration workflow, rules and mapping-archive generation was superseded by the config-driven framework. Please confirm; I could not verify that the builder was formally shelved.
+- State the one-week onboarding target? It is a goal in the spec, not a result.
+- The plan / generate / review skills are described from their own definitions. In real use, and fine to mention?
+- I updated the project card description and chat context to say the design narrowed. Happy with that on the public card?
+- No outcomes claimed, deliberately. Add one only with a real verified result.

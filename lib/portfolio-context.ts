@@ -36,7 +36,7 @@ The integration framework is event-first: it is keyed by platform event, not by 
 A Java validator running on the same jsonata-java version and preamble as the production engine catches syntax errors locally, and a path validator checks request expressions against the canonical request hierarchy (5,500+ JSON paths). Paired with Claude Code skills that capture confirmed expression bugs and null-safety conventions.
 
 ### Agentic Carrier Integration Builder (2026, in design)
-A multi-agent build-time tool design that turns a carrier API collection plus confirmed field mappings into workflow definitions, rules, configuration SQL, and a validation report. The target is bringing new-carrier onboarding down to roughly a week.
+A multi-agent build-time tool design that turns a carrier API collection plus confirmed field mappings into workflow definitions, rules, configuration SQL, and a validation report. The target is bringing new-carrier onboarding down to roughly a week. The design narrowed as the platform became configuration-driven: the gated generation and validation ideas survived, the per-integration generators did not.
 
 ### Integration Platform Gateway (2025–2026)
 I architected a serverless API gateway on Oracle Cloud Infrastructure using a Leaf + Orchestrator fan-out pattern. A single request fans out to multiple carrier-specific serverless functions in parallel and returns a unified result. Built locally in 6 hours, deployed to OCI in 4 hours.

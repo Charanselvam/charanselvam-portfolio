@@ -150,7 +150,7 @@ const RAW_PROJECTS: Project[] = [
     period: '2026',
     category: 'AI · AGENTS',
     description:
-      'Design for a multi-agent build-time tool that turns a carrier API collection plus confirmed field mappings into the artifacts a new integration needs: workflow definitions, rules, configuration SQL, and a validation report. Specialised agents (coordinator, workflow, rules, SQL/config, validation) each own one output type. The goal is to bring new-carrier onboarding down to roughly a week. Currently in design.',
+      'Design for a multi-agent build-time tool that turns a carrier API collection plus confirmed field mappings into the artifacts a new integration needs: workflow definitions, rules, configuration SQL, and a validation report. Specialised agents (coordinator, workflow, rules, SQL/config, validation) each own one output type. The goal is to bring new-carrier onboarding down to roughly a week. A design that narrowed as the platform became configuration-driven: the gated-generation and validation ideas survived, the per-integration generators did not. Currently in design.',
     tags: ['Multi-Agent', 'Claude Code', 'BPMN', 'Drools DRL', 'MySQL', 'Code Generation'],
     status: 'internal_tool',
   },

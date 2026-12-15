@@ -1,4 +1,5 @@
 import type { CaseStudy } from './types';
+import { agenticCarrierIntegrationBuilder } from './agentic-carrier-integration-builder';
 import { carrierOnboardingWorkbench } from './carrier-onboarding-workbench';
 import { jsonataExpressionToolkit } from './jsonata-expression-toolkit';
 import { thirdpartyIntegrationMarketplace } from './thirdparty-integration-marketplace';
@@ -8,4 +9,5 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   'thirdparty-integration-marketplace': thirdpartyIntegrationMarketplace,
   'carrier-onboarding-workbench': carrierOnboardingWorkbench,
   'jsonata-expression-toolkit': jsonataExpressionToolkit,
+  'agentic-carrier-integration-builder': agenticCarrierIntegrationBuilder,
 };
