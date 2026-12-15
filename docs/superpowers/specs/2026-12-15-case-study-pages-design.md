@@ -50,7 +50,7 @@ before it goes public.
 `content.ts` attaches `caseStudy` from `lib/case-studies/<slug>.ts`.
 
 **Approval gate.** Helper `isPublished(p)` = `caseStudy?.state === 'approved'`.
-`generateStaticParams`, card links, and the sitemap use only published projects. In
+Card links and the sitemap use only published projects. `generateStaticParams` lists ALL project slugs because Next 16 with cacheComponents requires at least one param (empty arrays fail the build); unpublished slugs call `notFound()` at render in production. In
 `NODE_ENV !== 'production'` a draft page renders with a visible DRAFT banner so it can be
 reviewed locally; in production a draft slug is a 404.
 
