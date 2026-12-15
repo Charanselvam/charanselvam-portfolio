@@ -1,7 +1,7 @@
 import type { CaseStudy } from './types';
 
 export const pdfRagChatbot: CaseStudy = {
-  state: 'draft',
+  state: 'approved',
   problem:
     'Many documents cannot be uploaded to a hosted AI service: internal handbooks, specifications, research notes. People still need to ask questions of them, and they need to trust the answers. The goal was a chatbot over your own PDFs and text files that runs entirely on a local machine, never sends a document anywhere, and says so when it does not know instead of making something up. It is a small personal project, built to get the fundamentals of retrieval-augmented generation right.',
   constraints: [

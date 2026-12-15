@@ -1,7 +1,7 @@
 import type { CaseStudy } from './types';
 
 export const jsonataExpressionToolkit: CaseStudy = {
-  state: 'draft',
+  state: 'approved',
   problem:
     'In a config-driven integration framework, JSONata expressions are the one place configuration behaves like code, but there is no compiler. A typo, a wrong source path or a changed data shape fails quietly at runtime, often as a wrong value rather than an error. Expressions also drift between files and the database, one data-model change can hit many integrations at once, and AI-assisted authoring makes expressions faster to write and easier to get subtly wrong. The goal was to catch problems before a live integration does, without changing the framework or its engine.',
   constraints: [
