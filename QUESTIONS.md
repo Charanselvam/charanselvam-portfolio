@@ -14,3 +14,10 @@
 - AI assist (suggest/explain/fix) is described on the site for the mapping tool but is left out of this page. Add it if it is in the current Workbench.
 - OK to describe the parser bug ("under-reported by more than half") without the 56 vs 120 numbers?
 - Want an adoption figure (analysts using it, integrations onboarded through it)? None is claimed.
+
+## Case study: jsonata-expression-toolkit (draft)
+- "66 / 66" value maps result is from the December matrix work (one product, one owner). OK to publish, and still current?
+- The silent-zero story comes from a November audit. Did it reach live traffic, or was it caught beforehand? Written as "an audit found".
+- Validator and matrices are committed locally only (not pushed). Plan a generic public version? Until then the page cannot link code.
+- OK to mention checking against real request samples? No customer data is named or shown.
+- Want a count of integrations or expressions covered? None is claimed.
