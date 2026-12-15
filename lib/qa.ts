@@ -22,6 +22,12 @@ export const QA: QAEntry[] = [
     ],
   },
   {
+    question: 'What are you working on right now?',
+    answer:
+      'Three things. A **factory model** for carrier integrations, where the framework is keyed by event instead of carrier so a new carrier is configuration rows, not code. A **JSONata expression toolkit** that validates expressions against the production engine and the canonical request paths before they reach a live integration. And the design of an **agentic integration builder** that aims to cut new-carrier onboarding to about a week.',
+    sources: [{ label: 'Projects', href: '/work' }],
+  },
+  {
     question: 'How did you replace IBM WatsonX with Gemini?',
     answer:
       'WatsonX was struggling with inconsistent Excel column layouts — about 30% of files failed to parse. I built a Gemini-powered pipeline that accepts any Excel format, extracts structured JSON using engineered prompts, and validates the output before it hits the database. Containerised with Docker and deployed to production. Failures dropped to near zero.',
