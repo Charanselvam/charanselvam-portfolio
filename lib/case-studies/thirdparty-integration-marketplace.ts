@@ -3,46 +3,46 @@ import type { CaseStudy } from './types';
 export const thirdpartyIntegrationMarketplace: CaseStudy = {
   state: 'draft',
   problem:
-    'Every new third-party API an insurance platform connects to (rating engines, document services, data providers) used to mean custom workflow and rule changes in a Java codebase. That does not scale when the goal is to add integrations quickly, and it breaks a core platform rule: customers get configured solutions, not one-off code. The question was how to turn "add an integration" from a development task into a data-entry task.',
+    'An insurance platform already had a config-driven framework for connecting third-party APIs: a new integration is rows of configuration, not new code. The harder problem came after it existed. How do you keep adding integrations quickly, ship each release without breaking the ones already live, scale the count without scaling the team, and adopt AI in a way that speeds the work up without letting unreviewed output reach production? The answer was to treat the framework as a fixed base and build a layer of tooling, AI assistance and release discipline on top of it, never around it.',
   constraints: [
-    'Multi-tenant platform: configuration is shared reference data, transactions live in isolated tenant databases.',
-    'No per-customer custom code. Integrations had to be expressible as configuration.',
-    'The production schema was the source of truth. The design had to work with the tables that already existed there, not an idealised model.',
-    'Config changes are additive and date-effective: history stays intact, so nothing is edited in place.',
-    'A new integration must be invisible to every other integration, and testing scope must stay limited to what was newly configured.',
+    'The framework is the contract. Enhancements may generate, validate or package configuration, but never add integration-specific code to the platform.',
+    'Live integrations must not be disturbed by a new one: every change is isolated to what was newly configured.',
+    'Configuration changes are additive and date-effective, so history is preserved and a release is reviewable as a set of changes.',
+    'Production behaviour is the source of truth. Anything AI-generated has to be proven against it before it ships.',
+    'Analysts, not only developers, need to be able to onboard an integration.',
   ],
   approach: [
-    'Key the framework by platform event, not by integration. Events (a quote, a bind, a cancellation) are stable; integrations come and go and are just rows attached to an event.',
-    'Store everything an integration needs as configuration: endpoint and method, headers template, authentication flow, request and response transformations written in JSONata, value translation maps, and per-owner settings.',
-    'Run one generic workflow sub-process that loops over the ordered configuration rows for an event, with a fail-fast gate, so multi-call integrations (fetch a token, call the API, poll for a result) need no workflow change.',
-    'Split the rules layer into small stages: resolve integration context, fetch configuration, build authentication and headers, build the request through JSONata, invoke, map the response back.',
-    'Model authentication as data too: basic auth, token exchange through an auth service, inline login, and signed-assertion bearer flows are all configuration variants.',
+    'Keep the base stable and event-first. The framework is keyed by platform event, not by integration, so an integration is rows attached to an event and nothing in the rules or workflow names a specific one.',
+    'Add a tooling layer on top: a self-service workbench where analysts configure endpoints, authentication, field mappings and JSONata transformations step by step, with live API testing, instead of waiting on a developer.',
+    'Add an AI layer on top of the tooling: AI assistance for suggesting, explaining and fixing JSONata mappings, code generation for the bulk field mapping work against a data structure of 5,500+ JSON paths, and Claude Code working from knowledge bases, skills and read-only research subagents that encode how the framework actually behaves.',
+    'Put deterministic checks between AI output and production: an expression validator running the same JSONata library version and preamble as the production engine, path validation of request expressions against the canonical request hierarchy, and value-map comparison against the database.',
+    'Package each release as a reviewable, versioned set of additive configuration changes, so shipping an integration is a controlled promotion instead of a hand-edited deployment.',
   ],
   keyDecisions: [
     {
-      decision: 'Event-first instead of integration-first',
+      decision: 'Build on the framework; do not fork it',
       rationale:
-        'A stable set of events lets one sprint cover one event across all integrations. It also bounds testing: adding an integration only requires testing the events it was configured for.',
+        'Every enhancement produces or checks configuration. Because nothing integration-specific enters the platform, a faster workflow never costs reliability and the framework stays usable for every integration at once.',
     },
     {
-      decision: 'Two proper columns for transaction type and call sequence, not overloaded existing columns',
+      decision: 'AI proposes, deterministic checks decide',
       rationale:
-        'Reusing a priority column or a file-path column looked free but both were already in use for other purposes (the latter held retry settings). Two explicit columns cost one small migration and avoid a fragile convention.',
+        'AI is used where it saves the most time (drafting mappings, explaining expressions, bulk field mapping). Nothing it produces is trusted until the validator, path checks and database comparison pass, so speed from AI does not become risk in production.',
     },
     {
-      decision: 'Align to the production schema, delete the dependency on tables that only existed in design',
+      decision: 'Give the AI the framework\'s knowledge, not just a prompt',
       rationale:
-        'An earlier version relied on routing and hierarchy tables that production did not have. Rewriting the early rule stages to read what production actually had removed an entire class of "works locally, fails live" failures.',
+        'Knowledge bases and skills that capture the conventions, known failure patterns and data shapes let Claude Code reason about a large legacy codebase accurately from the start of a session, instead of being re-briefed each time.',
     },
     {
-      decision: 'JSONata for field mapping, stored in configuration',
+      decision: 'Fix problems in configuration, not in the engine',
       rationale:
-        'Transformations stay editable by analysts, testable in isolation, and versioned like any other config row. It replaced a file-based mapping approach that needed a developer for every change.',
+        'When an audit of one integration\'s expressions found recurring bug patterns, the fix was applied to the configuration rows, not the shared engine. The common engine stays untouched, so one integration\'s fix cannot regress another.',
     },
     {
-      decision: 'Additive versioning: insert the new row, deactivate the old one',
+      decision: 'Additive versioning and versioned release packages',
       rationale:
-        'Preserves history and lets a future-dated change be scheduled. Updating rows in place would have destroyed the audit trail and made rollback guesswork.',
+        'Insert the new row and deactivate the old one, and cut each release from a clean baseline. History is kept, changes are reviewable as a unit, and a release is a promotion through staged environments rather than an in-place edit.',
     },
   ],
   outcomes: [
@@ -50,35 +50,36 @@ export const thirdpartyIntegrationMarketplace: CaseStudy = {
     { metric: 'Days → hours', label: 'new integration onboarding time, after moving from file-based mapping to JSONata configuration' },
   ],
   architectureNotes:
-    'A platform event enters the rules layer, which resolves the integration context and reads its configuration. The workflow sub-process iterates the ordered configuration rows, using the JSONata engine to build each request and parse each response, and calls the third-party API. Because every integration-specific value lives in configuration, nothing in the rules or workflow names an individual integration.',
+    'The existing framework sits at the centre and does not change when integrations are added. Around it: self-service tools for analysts, an AI-assisted authoring layer, automated checks that gate AI output, versioned release packages, and the live integrations they ship. Everything in the outer layers reads and writes configuration, so adding or releasing an integration never touches platform code.',
   learnings: [
-    'Without an end-to-end UI, developers drift back to custom code. The framework is only as adopted as its tooling is complete, which is what led to the self-service onboarding workbench.',
-    'Stabilise the events first. Integrations are the volatile part; building around them couples the design to the wrong axis.',
-    'Validate a design against the production schema early. Differences between design and production surface late and expensively.',
+    'AI is only as good as the context it is given. Knowledge bases and skills turned it from a generic assistant into one that follows the framework\'s conventions.',
+    'Validators catch syntax and structure, not runtime behaviour. A real event run against the live flow is still the final check, so the checks narrow risk without replacing testing.',
+    'Without end-to-end tooling, developers drift back to custom code. The framework scales only as far as its tooling is complete.',
+    'Fixing at the configuration layer keeps releases small and reversible, which is what makes releasing often feel safe.',
   ],
   diagram: {
     nodes: [
-      { id: 'event', label: 'Platform event' },
-      { id: 'rules', label: 'Rules stages' },
-      { id: 'config', label: 'Config tables' },
-      { id: 'flow', label: 'Workflow loop' },
-      { id: 'jsonata', label: 'JSONata engine' },
-      { id: 'api', label: 'Third-party API' },
+      { id: 'framework', label: 'Existing framework' },
+      { id: 'tools', label: 'Self-service tools' },
+      { id: 'ai', label: 'AI-assisted authoring' },
+      { id: 'checks', label: 'Automated checks' },
+      { id: 'release', label: 'Versioned release' },
+      { id: 'live', label: 'Live integrations' },
     ],
     edges: [
-      { from: 'event', to: 'rules' },
-      { from: 'rules', to: 'config' },
-      { from: 'rules', to: 'flow' },
-      { from: 'flow', to: 'jsonata' },
-      { from: 'flow', to: 'api' },
-      { from: 'jsonata', to: 'config', dashed: true },
+      { from: 'framework', to: 'tools' },
+      { from: 'tools', to: 'ai' },
+      { from: 'ai', to: 'checks' },
+      { from: 'checks', to: 'release' },
+      { from: 'release', to: 'live' },
+      { from: 'live', to: 'framework', dashed: true },
     ],
   },
   todos: [
-    'TODO(charan): Confirm "Days → hours" wording is the number you want public (existing site claim, source unverified here).',
-    'TODO(charan): Is "4 live integrations" still accurate? Session notes suggest 5 integrations exist.',
-    'TODO(charan): OK to mention the goal of scaling to many integrations in months? Omitted for now.',
-    'TODO(charan): OK to describe authentication variants (basic, token exchange, signed-assertion bearer)?',
-    'TODO(charan): Anything here your employer considers confidential about platform internals?',
+    'TODO(charan): "Days → hours" and "4 live integrations" are existing site claims; confirm they are current (notes suggest 5 integrations may be live).',
+    'TODO(charan): The AI-assist features (suggest/explain/fix) come from the site\'s own copy about the mapping tool; confirm they are in the tool you want described here.',
+    'TODO(charan): Do you want any release-speed or release-count figure here? None is claimed; I have no verified number.',
+    'TODO(charan): Is it fine to say releases are "promoted through staged environments" without naming them?',
+    'TODO(charan): Any part of the knowledge-base/skills description your employer considers confidential?',
   ],
 };

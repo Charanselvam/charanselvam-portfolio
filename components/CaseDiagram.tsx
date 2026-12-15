@@ -1,8 +1,8 @@
 import type { CaseStudy } from '@/lib/case-studies/types';
 
 const COLS = 3;
-const W = 640;
-const NODE_W = 168;
+const W = 780;
+const NODE_W = 172;
 const NODE_H = 46;
 const ROW_H = 96;
 const PAD_Y = 28;
@@ -16,7 +16,8 @@ export function CaseDiagram({ nodes, edges }: CaseStudy['diagram']) {
   nodes.forEach((n, i) => {
     const row = Math.floor(i / COLS);
     const inRow = Math.min(COLS, nodes.length - row * COLS);
-    const col = i % COLS;
+    // Serpentine: odd rows run right-to-left so consecutive nodes stay adjacent.
+    const col = row % 2 === 1 ? inRow - 1 - (i % COLS) : i % COLS;
     const gap = W / (inRow + 1);
     pos.set(n.id, { x: gap * (col + 1), y: PAD_Y + row * ROW_H + NODE_H / 2 });
   });
@@ -31,7 +32,7 @@ export function CaseDiagram({ nodes, edges }: CaseStudy['diagram']) {
       width="100%"
       viewBox={`0 0 ${W} ${height}`}
       fill="none"
-      style={{ color: 'hsl(var(--foreground) / 0.25)' }}
+      style={{ color: 'hsl(var(--foreground) / 0.25)', minWidth: '600px' }}
     >
       {edges.map((e, i) => {
         const a = pos.get(e.from);
@@ -71,7 +72,7 @@ export function CaseDiagram({ nodes, edges }: CaseStudy['diagram']) {
               style={{ '--d': `${i * 0.3}s` } as React.CSSProperties}
             />
             <text
-              x={p.x + 6}
+              x={p.x + 10}
               y={p.y + 4}
               textAnchor="middle"
               style={{

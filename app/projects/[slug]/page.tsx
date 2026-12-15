@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { CaseDiagram } from '@/components/CaseDiagram';
 import { getAllProjectSlugs, getProjectBySlug, type Project } from '@/lib/content';
@@ -60,7 +61,7 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
-export default async function ProjectPage({ params }: { params: Params }) {
+async function ProjectContent({ params }: { params: Params }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project || !isVisible(project)) notFound();
@@ -168,6 +169,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 borderRadius: '14px',
                 padding: '20px',
                 border: '1px solid hsl(var(--foreground)/0.08)',
+                overflowX: 'auto',
               }}
             >
               <CaseDiagram nodes={cs.diagram.nodes} edges={cs.diagram.edges} />
@@ -183,5 +185,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </div>
       )}
     </div>
+  );
+}
+
+// `params` is URL data: read it inside a Suspense boundary so the App Shell stays shared.
+export default function ProjectPage({ params }: { params: Params }) {
+  return (
+    <Suspense fallback={<div className="px-6 sm:px-8 py-16 sm:py-24 max-w-5xl mx-auto" aria-busy="true" />}>
+      <ProjectContent params={params} />
+    </Suspense>
   );
 }
