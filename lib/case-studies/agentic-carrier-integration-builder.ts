@@ -1,7 +1,7 @@
 import type { CaseStudy } from './types';
 
 export const agenticCarrierIntegrationBuilder: CaseStudy = {
-  state: 'draft',
+  state: 'approved',
   problem:
     'Adding an integration used to mean hand-authoring workflow files, rules, fifteen to twenty database scripts across several tables, binary mapping archives that needed a desktop tool, and per-integration value tables, and no two integrations shared the same set of operations. The goal was to bring onboarding down to about a week by having agents generate those artifacts from inputs an analyst provides, while engineers keep reviewing what ships. This is a design, not a shipped product, and the interesting part is how the design changed when the platform underneath it improved.',
   constraints: [

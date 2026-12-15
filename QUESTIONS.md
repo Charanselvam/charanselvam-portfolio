@@ -28,3 +28,10 @@
 - The plan / generate / review skills are described from their own definitions. In real use, and fine to mention?
 - I updated the project card description and chat context to say the design narrowed. Happy with that on the public card?
 - No outcomes claimed, deliberately. Add one only with a real verified result.
+
+## Case study: ai-document-extractor (draft)
+- Public repo was created in May 2026; card says 2024, resume says 2025. Is the public repo the production service or a clean re-implementation? The page describes the approach and states production claims from site copy.
+- Chat context said Python; README and resume say Java / Spring Boot. I corrected the chat context. Confirm.
+- How was "30% to near zero" measured (files, period)? A line on that would strengthen the page.
+- Validation step and merged-cell prompt handling come from site copy, not the public README. In the production service?
+- Name the original provider? The site already does.

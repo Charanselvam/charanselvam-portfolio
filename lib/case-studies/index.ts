@@ -1,4 +1,5 @@
 import type { CaseStudy } from './types';
+import { aiDocumentExtractor } from './ai-document-extractor';
 import { agenticCarrierIntegrationBuilder } from './agentic-carrier-integration-builder';
 import { carrierOnboardingWorkbench } from './carrier-onboarding-workbench';
 import { jsonataExpressionToolkit } from './jsonata-expression-toolkit';
@@ -10,4 +11,5 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   'carrier-onboarding-workbench': carrierOnboardingWorkbench,
   'jsonata-expression-toolkit': jsonataExpressionToolkit,
   'agentic-carrier-integration-builder': agenticCarrierIntegrationBuilder,
+  'ai-document-extractor': aiDocumentExtractor,
 };

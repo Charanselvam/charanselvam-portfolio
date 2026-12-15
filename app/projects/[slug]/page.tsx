@@ -94,6 +94,17 @@ async function ProjectContent({ params }: { params: Params }) {
         <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">
           {project.title}
         </h1>
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mt-5 text-[13px] text-foreground/55 hover:text-[var(--amber)] transition-colors"
+            style={mono}
+          >
+            View code on GitHub ↗
+          </a>
+        )}
         <div className="flex flex-wrap gap-x-4 gap-y-1 mt-5">
           {project.tags.map((tag) => (
             <span key={tag} className="text-[11px] text-[var(--amber)] tracking-wider uppercase" style={mono}>

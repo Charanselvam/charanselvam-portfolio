@@ -13,7 +13,7 @@ July 2021 to Present (5+ years)
 ## AI Work Shipped to Production
 
 ### AI Document Extraction Service (2025)
-I replaced a failing IBM WatsonX implementation with a Google Gemini API service. The service accepts any Excel format regardless of column structure and extracts structured JSON via engineered prompts. Parsing failures dropped from 30% to near zero. Built with Python, containerised with Docker, deployed to production. This is live and actively used.
+I replaced a failing IBM WatsonX implementation with a Google Gemini API service. The service accepts any Excel format regardless of column structure and extracts structured JSON via engineered prompts. Parsing failures dropped from 30% to near zero. Built with Java and Spring Boot, containerised with Docker, deployed to production. This is live and actively used.
 
 ### PDF RAG Chatbot (2024–2025)
 I built a local RAG chatbot using Python, LangChain, ChromaDB, HuggingFace embeddings, and Ollama. Users can chat with any uploaded PDF via a local LLM with hallucination prevention. Fully local inference, no external API calls. Runs on an RTX 4060 GPU.
