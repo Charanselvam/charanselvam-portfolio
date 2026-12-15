@@ -13,6 +13,9 @@ export interface Project {
   github?: string;
   demoUrl?: string;
   featured?: boolean;
+  /** True once Charan approved this project's case study. Safe to serialize to client components. */
+  casePublished?: boolean;
+  /** Full case study text: attached only by getProjectBySlug, never on PROJECTS (keeps drafts out of client payloads). */
   caseStudy?: CaseStudy;
 }
 
@@ -177,12 +180,12 @@ const RAW_PROJECTS: Project[] = [
 
 export const PROJECTS: Project[] = RAW_PROJECTS.map((p) => ({
   ...p,
-  caseStudy: CASE_STUDIES[p.slug],
+  casePublished: CASE_STUDIES[p.slug]?.state === 'approved',
 }));
 
 /** A project's case study page is public only once Charan has approved it. */
 export function isPublished(p: Project): boolean {
-  return p.caseStudy?.state === 'approved';
+  return p.casePublished === true;
 }
 
 export const PUBLISHED_PROJECTS: Project[] = PROJECTS.filter(isPublished);
@@ -190,7 +193,8 @@ export const PUBLISHED_PROJECTS: Project[] = PROJECTS.filter(isPublished);
 export const FLAGSHIPS = PROJECTS.filter((p) => p.featured);
 
 export function getProjectBySlug(slug: string): Project | undefined {
-  return PROJECTS.find((p) => p.slug === slug);
+  const project = PROJECTS.find((p) => p.slug === slug);
+  return project && { ...project, caseStudy: CASE_STUDIES[slug] };
 }
 
 export function getAllProjectSlugs(): string[] {

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { Project } from '@/lib/content';
+import { isPublished, type Project } from '@/lib/content';
 import { DemoStatus } from './DemoStatus';
 
 interface Props {
@@ -73,7 +73,7 @@ function WorkbenchMotif() {
 }
 
 export function FlagshipCard({ project, index }: Props) {
-  const href = project.link ?? '/work';
+  const href = project.link ?? (isPublished(project) ? `/projects/${project.slug}` : '/work');
   const isExternal = project.link?.startsWith('http');
   return (
     <Link

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { AICanvas } from '@/components/AICanvas';
 import { LetterReveal } from '@/components/LetterReveal';
 import { NextPageNav } from '@/components/NextPageNav';
@@ -193,7 +194,7 @@ export default function WorkPage() {
                   <span style={{ fontFamily: 'var(--font-geist-mono)', fontSize: '10px', color: 'hsl(var(--foreground)/0.3)' }}>{p.period}</span>
                 </div>
                 <h3 style={{ fontSize: '15px', fontWeight: 600, letterSpacing: '-0.01em', marginBottom: '8px' }}>
-                  {p.link ? <a href={p.link} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>{p.title} ↗</a> : p.title}
+                  {p.link ? <a href={p.link} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>{p.title} ↗</a> : p.casePublished ? <Link href={`/projects/${p.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>{p.title} <span style={{ fontFamily: 'var(--font-geist-mono)', fontSize: '10px', color: 'var(--amber)', letterSpacing: '0.06em' }}>CASE STUDY →</span></Link> : p.title}
                 </h3>
                 <p style={{ fontSize: '13px', lineHeight: 1.6, color: 'hsl(var(--foreground)/0.6)', marginBottom: '14px' }}>{p.description}</p>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>

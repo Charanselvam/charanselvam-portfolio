@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import type { Project } from '@/lib/content';
 
@@ -117,7 +118,13 @@ export function ProjectList({ projects, startIndex = 1 }: Props) {
               {/* Title + status */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
                 <span style={{ fontSize: '14px', fontWeight: 600, letterSpacing: '-0.01em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {p.title}
+                  {p.casePublished ? (
+                    <Link href={`/projects/${p.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      {p.title} <span style={{ fontFamily: 'var(--font-geist-mono)', fontSize: '10px', color: 'var(--amber)', letterSpacing: '0.06em' }}>CASE STUDY →</span>
+                    </Link>
+                  ) : (
+                    p.title
+                  )}
                 </span>
                 <StatusBadge status={p.status} />
               </div>
