@@ -1,3 +1,6 @@
+import { CASE_STUDIES } from './case-studies';
+import type { CaseStudy } from './case-studies/types';
+
 export interface Project {
   title: string;
   slug: string;
@@ -10,6 +13,7 @@ export interface Project {
   github?: string;
   demoUrl?: string;
   featured?: boolean;
+  caseStudy?: CaseStudy;
 }
 
 export interface SkillGroup {
@@ -53,7 +57,7 @@ export const PROFILE: Profile = {
   sticker: 'AI Integration Engineer · Solartis · Chennai · 5 years',
 };
 
-export const PROJECTS: Project[] = [
+const RAW_PROJECTS: Project[] = [
   {
     title: 'ThirdParty Service Integration Marketplace',
     slug: 'thirdparty-integration-marketplace',
@@ -170,6 +174,18 @@ export const PROJECTS: Project[] = [
     link: 'https://www.youtube.com/watch?v=ie7aOcAmyUk',
   },
 ];
+
+export const PROJECTS: Project[] = RAW_PROJECTS.map((p) => ({
+  ...p,
+  caseStudy: CASE_STUDIES[p.slug],
+}));
+
+/** A project's case study page is public only once Charan has approved it. */
+export function isPublished(p: Project): boolean {
+  return p.caseStudy?.state === 'approved';
+}
+
+export const PUBLISHED_PROJECTS: Project[] = PROJECTS.filter(isPublished);
 
 export const FLAGSHIPS = PROJECTS.filter((p) => p.featured);
 
