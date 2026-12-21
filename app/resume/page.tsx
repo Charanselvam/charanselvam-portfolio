@@ -71,6 +71,13 @@ const EXPERIENCE: {
           deactivated, history kept), promoted through staged environments, so a release is reviewable as a
           set of changes and reversible.
         </>,
+        // TODO(charan): add the year of the payment fix; the site copy gives none, so none is stated.
+        <>
+          Traced <b>silent payment failures on 4-5% of high-value homeowner policy transactions</b>{' '}
+          ($900-$5,000 each) across the UI and transaction layers to an unhandled exception during
+          transaction-ID capture plus a session-timeout mismatch; fixed with defensive handling and a
+          10-attempt retry, cutting silent failures to <b>near zero</b>.
+        </>,
         // TODO(charan): workbench stack. Resume says FastAPI + React; QUESTIONS.md says the current tool may be Next.js.
         <>
           Built a <b>self-service carrier onboarding workbench (FastAPI + React)</b> so business
