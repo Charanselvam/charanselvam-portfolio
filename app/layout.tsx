@@ -22,9 +22,9 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-const TITLE = 'Charanselvam S | AI Integration Engineer';
+const TITLE = 'Charanselvam S | AI Integration Engineer, Insurance Platforms';
 const DESCRIPTION =
-  'AI Integration Engineer with 5+ years of enterprise Java and Spring Boot experience. Ships LLM-powered features to production. 4 OCI AI certifications. Chennai, India.';
+  'AI Integration Engineer with 5+ years on an enterprise insurance policy-administration platform. Config-driven carrier integrations and AI-assisted tooling, shipped to production. Java and Spring Boot. 4 OCI AI certifications. Chennai, India.';
 
 export const metadata: Metadata = {
   title: { default: TITLE, template: '%s | Charanselvam S' },

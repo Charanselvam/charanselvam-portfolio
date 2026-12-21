@@ -55,8 +55,8 @@ export const PROFILE: Profile = {
   github: 'https://github.com/charanselvam',
   linkedin: 'https://linkedin.com/in/charanselvam',
   openTo: 'Open to relocate',
-  bio: 'I build AI agents, MCP servers, RAG pipelines, and API integration layers that plug into enterprise systems already in production. Shipped features with real users, not prototypes.',
-  statement: 'I connect legacy enterprise systems to modern AI.',
+  bio: 'I build config-driven carrier integrations and AI tooling for an enterprise insurance policy-administration platform: AI agents, MCP servers, RAG pipelines, and API layers that plug into systems already in production. Shipped features with real users, not prototypes.',
+  statement: 'I connect legacy insurance systems to modern AI.',
   sticker: 'AI Integration Engineer · Solartis · Chennai · 5 years',
 };
 

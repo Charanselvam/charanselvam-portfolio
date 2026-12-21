@@ -4,7 +4,7 @@ const FACTS = [
   { label: 'Currently', value: 'Solartis Technology Services' },
   { label: 'Role', value: PROFILE.title },
   { label: 'Based', value: PROFILE.location },
-  { label: 'Experience', value: '5+ years' },
+  { label: 'Experience', value: '5+ years, insurance PAS' },
 ] as const;
 
 export function FactsStrip() {

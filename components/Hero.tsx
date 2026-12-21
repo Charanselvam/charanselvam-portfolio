@@ -68,7 +68,7 @@ export function Hero() {
           }}>
             I build{' '}
             <span style={{ color: 'var(--amber)' }}>AI agents, RAG pipelines, and MCP servers</span>
-            {' '}that plug into enterprise APIs. Shipped to production, not just prototyped.
+            {' '}that plug into insurance platforms and carrier APIs. Shipped to production, not just prototyped.
           </p>
 
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '32px', alignItems: 'center' }}>

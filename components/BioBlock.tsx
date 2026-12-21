@@ -31,14 +31,14 @@ export function BioBlock() {
             className="font-semibold text-foreground leading-tight mb-6"
             style={{ fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', letterSpacing: '-0.02em' }}
           >
-            Agents, pipelines, and APIs for systems that actually run.
+            Carrier integrations and AI for insurance systems that actually run.
           </h2>
           <p className="text-foreground/65 leading-relaxed mb-4" style={{ maxWidth: '52ch' }}>
             {PROFILE.bio}
           </p>
           <p className="text-foreground/65 leading-relaxed mb-8" style={{ maxWidth: '52ch' }}>
-            Enterprise Java background means I can drop an agentic workflow or MCP server into a legacy system
-            without rebuilding it. API-first, pipeline-driven, production-proven.
+            Enterprise Java background means I can drop an agentic workflow or MCP server into a legacy insurance
+            platform without rebuilding it. Config-driven, API-first, production-proven.
           </p>
           <div className="flex flex-wrap gap-6">
             <a

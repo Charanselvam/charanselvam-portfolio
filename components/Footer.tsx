@@ -213,7 +213,7 @@ const Footer = () => (
       }}
     >
       <span>© 2026 Charanselvam S · built with Next.js</span>
-      <span>AI Integration Engineer · connecting legacy systems to modern AI</span>
+      <span>AI Integration Engineer · connecting legacy insurance systems to modern AI</span>
     </div>
 
     {/* Watermark name */}

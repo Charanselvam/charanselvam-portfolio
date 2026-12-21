@@ -5,14 +5,14 @@ import { PrintButton } from './PrintButton';
 export const metadata: Metadata = {
   title: 'Resume | Charanselvam S',
   description:
-    'AI Integration Engineer building AI agents, MCP servers, RAG pipelines, and API integrations for enterprise systems. Chennai, India.',
+    'AI Integration Engineer on an enterprise insurance policy-administration platform: config-driven carrier integrations, AI-assisted tooling, and validator-gated releases. Chennai, India.',
 };
 
 /* ── Content: mirrors resume.tex 1:1 ───────────────────────────── */
 
 const PROFILE = {
   name: 'Charanselvam S',
-  title: 'AI Integration Engineer',
+  title: 'AI Integration Engineer · Insurance Platforms',
   email: 'charanselvam.csk@gmail.com',
   location: 'Chennai, India',
   github: 'https://github.com/charanselvam',
@@ -21,13 +21,16 @@ const PROFILE = {
 };
 
 const SUMMARY =
-  'I build AI agents, Model Context Protocol (MCP) servers, Retrieval-Augmented Generation (RAG) pipelines, and API integration layers that plug into enterprise systems already in production. Backed by 5+ years of enterprise Java and Spring Boot engineering. Shipped features with real users, not prototypes.';
+  'Engineer with 5+ years on an enterprise insurance policy-administration platform (quote, bind, cancel, renew). I build config-driven third-party carrier integrations and put AI to work on top of them: AI agents, MCP servers and RAG, with deterministic validators, additive versioning and staged releases between AI output and production. Enterprise Java and Spring Boot background. Shipped features with real users, not prototypes.';
 
+// TODO(charan): Experience below is a single 2021-present entry. Add 2021-2024 scope
+// (role/title changes, what you owned) and any promotion history; see QUESTIONS.md "Resume".
 const SKILLS: { group: string; items: string }[] = [
+  { group: 'Insurance domain', items: 'Policy administration (PAS), policy lifecycle (quote, bind, cancel, renew), rating, carrier and third-party API integration, config-driven product and integration setup' },
   { group: 'AI/LLM', items: 'LLM Integration, AI Agents, RAG, MCP, Prompt Engineering, LangChain, Gemini API, Ollama, ChromaDB, HuggingFace, Claude Code' },
   { group: 'Languages', items: 'Java, SQL, Python, TypeScript, JavaScript' },
   { group: 'Frameworks', items: 'Spring Boot, FastAPI, REST APIs, React, Next.js, React Native' },
-  { group: 'Integration', items: 'JSONata, OAuth2, JWT, BPMN, Drools DRL, ActiveMQ' },
+  { group: 'Integration', items: 'JSONata, OAuth2, JWT, BPMN, Drools DRL, ActiveMQ, additive config versioning, versioned release packages' },
   { group: 'Database', items: 'MySQL, PostgreSQL, Oracle DB' },
   { group: 'Cloud', items: 'Oracle Cloud Infrastructure (OCI), OCI Functions, Serverless' },
   { group: 'Tools', items: 'Docker, Git, GitHub Actions, Jenkins, CI/CD, Postman, Swagger' },
@@ -50,19 +53,40 @@ const EXPERIENCE: {
       when: 'Jul 2021 – Present',
       location: 'Chennai, India',
       points: [
+        // TODO(charan): confirm "4 carriers" is current (notes suggest 5 may be live) and add a
+        // measured onboarding before/after (days -> hours) once verified. Do not publish unverified numbers.
         <>
           Designed and shipped a <b>config-driven third-party API integration marketplace</b> for an
           enterprise insurance PAS, with <b>4 carriers live in production</b> across 20+ operations
-          (Quote, Bind, Cancel, Renew) and <b>zero hardcoded integration logic</b>.
+          (Quote, Bind, Cancel, Renew) and <b>zero hardcoded integration logic</b>. Integrations are
+          rows of configuration attached to platform events, so a new carrier never touches live ones.
         </>,
         <>
-          Replaced a failing IBM WatsonX Excel extraction with a <b>Google Gemini LLM pipeline</b>;
-          parsing failures dropped from <b>30% to near zero</b> in production.
+          Put <b>deterministic checks between AI output and production</b>: an expression validator on
+          the same JSONata library version as the live engine, path validation against the canonical
+          request hierarchy, and value-map comparison against the database. AI proposes; the checks decide.
         </>,
+        <>
+          Ship each integration as a <b>versioned, additive configuration release</b> (new row in, old row
+          deactivated, history kept), promoted through staged environments, so a release is reviewable as a
+          set of changes and reversible.
+        </>,
+        // TODO(charan): add the year of the payment fix; the site copy gives none, so none is stated.
+        <>
+          Traced <b>silent payment failures on 4-5% of high-value homeowner policy transactions</b>{' '}
+          ($900-$5,000 each) across the UI and transaction layers to an unhandled exception during
+          transaction-ID capture plus a session-timeout mismatch; fixed with defensive handling and a
+          10-attempt retry, cutting silent failures to <b>near zero</b>.
+        </>,
+        // TODO(charan): workbench stack. Resume says FastAPI + React; QUESTIONS.md says the current tool may be Next.js.
         <>
           Built a <b>self-service carrier onboarding workbench (FastAPI + React)</b> so business
           analysts configure carrier endpoints, auth flows, and field mappings{' '}
           <b>without developer involvement</b>.
+        </>,
+        <>
+          Replaced a failing IBM WatsonX Excel extraction with a <b>Google Gemini LLM pipeline</b>;
+          parsing failures dropped from <b>30% to near zero</b> in production.
         </>,
         <>
           Authored <b>CLAUDE.md knowledge bases</b> for a 5-year-old Java monolith so Claude Code can
