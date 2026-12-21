@@ -1,3 +1,6 @@
+import { CASE_STUDIES } from './case-studies';
+import type { CaseStudy } from './case-studies/types';
+
 export interface Project {
   title: string;
   slug: string;
@@ -10,6 +13,10 @@ export interface Project {
   github?: string;
   demoUrl?: string;
   featured?: boolean;
+  /** True once Charan approved this project's case study. Safe to serialize to client components. */
+  casePublished?: boolean;
+  /** Full case study text: attached only by getProjectBySlug, never on PROJECTS (keeps drafts out of client payloads). */
+  caseStudy?: CaseStudy;
 }
 
 export interface SkillGroup {
@@ -53,14 +60,14 @@ export const PROFILE: Profile = {
   sticker: 'AI Integration Engineer · Solartis · Chennai · 5 years',
 };
 
-export const PROJECTS: Project[] = [
+const RAW_PROJECTS: Project[] = [
   {
     title: 'ThirdParty Service Integration Marketplace',
     slug: 'thirdparty-integration-marketplace',
     period: '2024–Present',
     category: 'INTEGRATION',
     description:
-      'Config-driven integration marketplace for an enterprise insurance PAS. Business teams connect any third-party API (pricing engines, document services, data providers) without writing code. Each integration is defined entirely in configuration: field mappings, auth flows, JSONata transformations, and response parsing. 4 live integrations. Zero hardcoded logic.',
+      'Config-driven integration marketplace for an enterprise insurance PAS. Business teams connect any third-party API (pricing engines, document services, data providers) without writing code. Each integration is defined entirely in configuration: field mappings, auth flows, JSONata transformations, and response parsing. Built as an event-first factory model: the framework is keyed by platform event rather than carrier, so a new carrier is rows of configuration, not new code. 4 live integrations. Zero hardcoded logic.',
     tags: ['Drools DRL', 'BPMN', 'Java', 'JSONata', 'MySQL', 'OAuth2', 'Spring Boot'],
     status: 'live_in_production',
     featured: true,
@@ -81,7 +88,7 @@ export const PROJECTS: Project[] = [
     period: '2025',
     category: 'AI · LLM',
     description:
-      'Engineered structured CLAUDE.md knowledge bases so Claude Code can reason about a 5-year-old Java insurance platform without manual re-explanation each session. Covers Drools DRL patterns, BPMN workflow conventions, MySQL multi-tenant schema, and carrier integration architecture. Reduced AI-assisted feature delivery time significantly by giving the model accurate domain context from the start.',
+      'Engineered structured CLAUDE.md knowledge bases so Claude Code can reason about a 5-year-old Java insurance platform without manual re-explanation each session. Covers Drools DRL patterns, BPMN workflow conventions, MySQL multi-tenant schema, and carrier integration architecture. Extended with reusable Claude Code skills and read-only research subagents that encode carrier-specific conventions and known failure patterns. Reduced AI-assisted feature delivery time significantly by giving the model accurate domain context from the start.',
     tags: ['Claude Code', 'Prompt Engineering', 'Java', 'Knowledge Base', 'Agentic Dev'],
     status: 'internal_tool',
   },
@@ -128,6 +135,26 @@ export const PROJECTS: Project[] = [
     status: 'internal_tool',
   },
   {
+    title: 'JSONata Expression Toolkit',
+    slug: 'jsonata-expression-toolkit',
+    period: '2026',
+    category: 'TOOLS · JSONATA',
+    description:
+      'Tooling that keeps hand-written JSONata request and response expressions correct before they reach a live integration. A Java validator runs on the same jsonata-java version and preamble as the production engine, so syntax errors surface locally instead of at runtime. A path validator checks every request expression against the canonical request hierarchy (5,500+ JSON paths) and emits a path matrix per API. Paired with Claude Code skills that capture confirmed expression bugs and the null-safety conventions of the engine.',
+    tags: ['JSONata', 'Java', 'Maven', 'Python', 'Claude Code', 'Developer Tools'],
+    status: 'internal_tool',
+  },
+  {
+    title: 'Agentic Carrier Integration Builder',
+    slug: 'agentic-carrier-integration-builder',
+    period: '2026',
+    category: 'AI · AGENTS',
+    description:
+      'Design for a multi-agent build-time tool that turns a carrier API collection plus confirmed field mappings into the artifacts a new integration needs: workflow definitions, rules, configuration SQL, and a validation report. Specialised agents (coordinator, workflow, rules, SQL/config, validation) each own one output type. The goal is to bring new-carrier onboarding down to roughly a week. A design that narrowed as the platform became configuration-driven: the gated-generation and validation ideas survived, the per-integration generators did not. Currently in design.',
+    tags: ['Multi-Agent', 'Claude Code', 'BPMN', 'Drools DRL', 'MySQL', 'Code Generation'],
+    status: 'internal_tool',
+  },
+  {
     title: 'AI Document Extractor',
     slug: 'ai-document-extractor',
     period: '2024',
@@ -151,10 +178,23 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const PROJECTS: Project[] = RAW_PROJECTS.map((p) => ({
+  ...p,
+  casePublished: CASE_STUDIES[p.slug]?.state === 'approved',
+}));
+
+/** A project's case study page is public only once Charan has approved it. */
+export function isPublished(p: Project): boolean {
+  return p.casePublished === true;
+}
+
+export const PUBLISHED_PROJECTS: Project[] = PROJECTS.filter(isPublished);
+
 export const FLAGSHIPS = PROJECTS.filter((p) => p.featured);
 
 export function getProjectBySlug(slug: string): Project | undefined {
-  return PROJECTS.find((p) => p.slug === slug);
+  const project = PROJECTS.find((p) => p.slug === slug);
+  return project && { ...project, caseStudy: CASE_STUDIES[slug] };
 }
 
 export function getAllProjectSlugs(): string[] {
@@ -214,14 +254,14 @@ export const MARQUEE_TAGS = [
 ];
 
 export const NOW: NowItem[] = [
-  { key: 'Building', text: 'An enterprise integration layer where any third-party API goes live in hours, not sprints. Zero hardcoded fields, 4 carriers in production.' },
-  { key: 'Using', text: 'Claude Code as a pair programmer across Java monoliths I did not write. Authored CLAUDE.md knowledge bases so the AI actually understands 5-year-old codebases.' },
+  { key: 'Building', text: 'A factory model for carrier integrations: event-first, config-in-table, so adding a carrier is data entry rather than a code change. 4 carriers in production.' },
+  { key: 'Using', text: 'Claude Code with custom skills and subagents across Java monoliths I did not write. Building JSONata validation tooling so expression bugs are caught before they hit a live integration.' },
   { key: 'Learning', text: 'LangGraph and multi-agent patterns: the real gap between calling an LLM and shipping an agentic system. Writing down what breaks.' },
   { key: 'Open to', text: 'AI engineering roles where the work is wiring production LLMs into real systems, not building demos. Remote or willing to relocate.', link: ['/contact', "Let's talk"] },
 ];
 
 export const STATS = {
-  projects: 9,
+  projects: 11,
   yearsExperience: 5,
   certifications: 4,
   carriersIntegrated: 4,

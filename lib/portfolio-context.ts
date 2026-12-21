@@ -13,7 +13,7 @@ July 2021 to Present (5+ years)
 ## AI Work Shipped to Production
 
 ### AI Document Extraction Service (2025)
-I replaced a failing IBM WatsonX implementation with a Google Gemini API service. The service accepts any Excel format regardless of column structure and extracts structured JSON via engineered prompts. Parsing failures dropped from 30% to near zero. Built with Python, containerised with Docker, deployed to production. This is live and actively used.
+I replaced a failing IBM WatsonX implementation with a Google Gemini API service. The service accepts any Excel format regardless of column structure and extracts structured JSON via engineered prompts. Parsing failures dropped from 30% to near zero. Built with Java and Spring Boot, containerised with Docker, deployed to production. This is live and actively used.
 
 ### PDF RAG Chatbot (2024–2025)
 I built a local RAG chatbot using Python, LangChain, ChromaDB, HuggingFace embeddings, and Ollama. Users can chat with any uploaded PDF via a local LLM with hallucination prevention. Fully local inference, no external API calls. Runs on an RTX 4060 GPU.
@@ -28,6 +28,15 @@ I authored CLAUDE.md knowledge bases across 5 legacy repositories, parsing 15 ye
 
 ### ThirdParty Service Integration Marketplace (2024–Present)
 Config-driven integration marketplace for an enterprise insurance PAS. Business teams connect any third-party API (pricing engines, document services, data providers) without writing code. Each integration is defined entirely in configuration: field mappings, auth flows, JSONata transformations, and response parsing. 4 live integrations. Zero hardcoded logic.
+
+### Factory Model for Carrier Integrations (2026)
+The integration framework is event-first: it is keyed by platform event, not by carrier, so a new carrier is rows of configuration rather than new code. Carrier isolation is handled by a carrier filter in the configuration queries.
+
+### JSONata Expression Toolkit (2026)
+A Java validator running on the same jsonata-java version and preamble as the production engine catches syntax errors locally, and a path validator checks request expressions against the canonical request hierarchy (5,500+ JSON paths). Paired with Claude Code skills that capture confirmed expression bugs and null-safety conventions.
+
+### Agentic Carrier Integration Builder (2026, in design)
+A multi-agent build-time tool design that turns a carrier API collection plus confirmed field mappings into workflow definitions, rules, configuration SQL, and a validation report. The target is bringing new-carrier onboarding down to roughly a week. The design narrowed as the platform became configuration-driven: the gated generation and validation ideas survived, the per-integration generators did not.
 
 ### Integration Platform Gateway (2025–2026)
 I architected a serverless API gateway on Oracle Cloud Infrastructure using a Leaf + Orchestrator fan-out pattern. A single request fans out to multiple carrier-specific serverless functions in parallel and returns a unified result. Built locally in 6 hours, deployed to OCI in 4 hours.
