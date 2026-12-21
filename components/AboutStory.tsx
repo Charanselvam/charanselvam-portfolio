@@ -33,8 +33,9 @@ export function AboutStory() {
               cut carrier onboarding from days to hours.
             </p>
             <p>
-              Today I work at the junction of enterprise reliability and AI capability, helping
-              systems that weren&apos;t built for AI become meaningfully better with it.
+              Today I work at the junction of insurance-platform reliability and AI capability:
+              connecting carriers through configuration instead of code, and keeping AI output behind
+              deterministic checks before it reaches production.
             </p>
           </div>
         </div>

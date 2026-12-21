@@ -1,7 +1,7 @@
 export const PORTFOLIO_CONTEXT = `
 # About Me
 
-I am Charanselvam S, an AI Integration Engineer with 5+ years of experience at an enterprise insurance platform company in Chennai, India. I specialise in integrating LLM-powered features into real production enterprise systems, not demos or side projects. My background is enterprise Java and Spring Boot, which means I can integrate AI into systems with real users, compliance requirements, and years of legacy constraints.
+I am Charanselvam S, an AI Integration Engineer with 5+ years of experience on an enterprise insurance policy-administration platform at a company in Chennai, India. My core domain is insurance: the policy lifecycle (quote, bind, cancel, renew) and connecting carriers and third-party APIs through configuration instead of code. On top of that I integrate LLM-powered features into real production systems, not demos or side projects. My background is enterprise Java and Spring Boot, which means I can integrate AI into systems with real users, compliance requirements, and years of legacy constraints.
 
 I am open to remote opportunities and relocation.
 

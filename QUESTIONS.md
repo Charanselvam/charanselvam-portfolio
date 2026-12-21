@@ -50,3 +50,10 @@
 - Releases: any release count or "zero rollbacks" figure you can verify? None claimed.
 - Carrier names stay off the public resume unless Solartis approves.
 - "Open to work" tagline on the site is visible to your employer. Keep or remove?
+
+## Site-wide insurance alignment (2026-12-21)
+- Title conflict: /work and the chat context say "Senior Software Engineer -> AI Integration"; the resume says only "AI Integration Engineer"; the About story says you started as a Java developer. Which is your real title history? The resume should show the same progression.
+- Chat context says "Available to start immediately". Is that true given a notice period? Public availability claims can cost you in negotiation.
+- Contact page and chat context say "open to remote opportunities and relocation" and "no visa sponsorship for remote work". You decided India only: relocate within India, or remote only? Not changed yet.
+- Payment-bug story (4-5% of high-value homeowner transactions failing, fixed with a retry) is on the chat context but not on the resume. It is strong insurance proof; add a bullet?
+- Chat context claims "RTX 4060 GPU" for the RAG chatbot (already flagged in the pdf-rag-chatbot questions).
