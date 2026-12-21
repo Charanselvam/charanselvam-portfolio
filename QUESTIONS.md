@@ -41,3 +41,12 @@
 - Chat context says "2024-2025" and "runs on an RTX 4060 GPU". The repo was created November 2025 and the README says nothing about a GPU. Both left out of the page. Which are right?
 - Repo description mentions a Streamlit app (app.py); the README documents only the terminal script. Is the web UI part of the story?
 - Any evidence of answer quality (test set, example questions and results)? None claimed.
+
+## Resume (job-search rewrite, 2026-12-21)
+- Title/pay history 2021-present: was the title always "AI Integration Engineer"? Any promotions or role changes? Needed to split the single Solartis entry into phases (2021-2024, 2025-present). None invented.
+- What did you own in 2021-2024 (before the framework and AI work)? Add 2-3 verified bullets.
+- Confirm live carrier count (4 or 5) and give a measured onboarding before/after (days -> hours). Until then the resume keeps the existing "4" and no new numbers.
+- Carrier Onboarding Workbench stack: resume says FastAPI + React; the current tool may be Next.js.
+- Releases: any release count or "zero rollbacks" figure you can verify? None claimed.
+- Carrier names stay off the public resume unless Solartis approves.
+- "Open to work" tagline on the site is visible to your employer. Keep or remove?
